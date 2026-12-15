@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: patient_matching_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-patient_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-patient_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-patient_matching}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./sql/002_indexes.sql:/docker-entrypoint-initdb.d/002_indexes.sql:ro
+      - ./sql/003_kickoff_migration.sql:/docker-entrypoint-initdb.d/003_kickoff_migration.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-patient_user} -d ${POSTGRES_DB:-patient_matching}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: patient_matching_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      PORT: 8000
+      DB_BACKEND: ${DB_BACKEND:-postgres}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-patient_user}:${POSTGRES_PASSWORD:-patient_dev_pw}@db:5432/${POSTGRES_DB:-patient_matching}
+      SQLITE_PATH: /app/data/patient_matching.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+
+volumes:
+  pgdata:
