@@ -1,0 +1,66 @@
+{
+  "row_count": 200048,
+  "index_build_ms": 2127.7,
+  "queries": {
+    "Q1_soundex_birth_year": {
+      "before_ms": 176.265,
+      "after_ms": 0.4,
+      "speedup_x": 440.7,
+      "before_plan": [
+        "SCAN source_record"
+      ],
+      "after_plan": [
+        "SEARCH source_record USING INDEX idx_sr_soundex_byear (last_soundex=? AND birth_year=?)"
+      ],
+      "rows_matched": 36
+    },
+    "Q2_dob_first_initial": {
+      "before_ms": 177.245,
+      "after_ms": 0.075,
+      "speedup_x": 2363.3,
+      "before_plan": [
+        "SCAN source_record"
+      ],
+      "after_plan": [
+        "SEARCH source_record USING INDEX idx_sr_dob_first_init (dob_iso=? AND first_initial=?)"
+      ],
+      "rows_matched": 1
+    },
+    "Q3_phone_lookup": {
+      "before_ms": 187.311,
+      "after_ms": 0.096,
+      "speedup_x": 1951.2,
+      "before_plan": [
+        "SCAN source_record"
+      ],
+      "after_plan": [
+        "SEARCH source_record USING INDEX idx_sr_phone (phone_norm=?)"
+      ],
+      "rows_matched": 0
+    },
+    "Q4_member_last4_lookup": {
+      "before_ms": 201.677,
+      "after_ms": 0.164,
+      "speedup_x": 1229.7,
+      "before_plan": [
+        "SCAN source_record"
+      ],
+      "after_plan": [
+        "SEARCH source_record USING INDEX idx_sr_member_last4 (member_last4=?)"
+      ],
+      "rows_matched": 18
+    },
+    "Q5_email_lookup": {
+      "before_ms": 180.962,
+      "after_ms": 0.064,
+      "speedup_x": 2827.5,
+      "before_plan": [
+        "SCAN source_record"
+      ],
+      "after_plan": [
+        "SEARCH source_record USING INDEX idx_sr_email_norm (email_norm=?)"
+      ],
+      "rows_matched": 0
+    }
+  }
+}

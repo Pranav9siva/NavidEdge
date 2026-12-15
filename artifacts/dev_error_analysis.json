@@ -1,0 +1,122 @@
+{
+  "false_merge_breakdown": {},
+  "missed_link_by_source_pair": {
+    "clinic_portal<->pharmacy_rx": 12,
+    "clinic_portal<->clinic_portal": 12,
+    "claims_payer<->pharmacy_rx": 11,
+    "pharmacy_rx<->pharmacy_rx": 10,
+    "ehr_hospital<->pharmacy_rx": 9,
+    "clinic_portal<->ehr_hospital": 6,
+    "claims_payer<->clinic_portal": 5,
+    "claims_payer<->claims_payer": 2
+  },
+  "missed_link_by_noise_tag": {
+    "partial_member_id": 34,
+    "typo_first": 31,
+    "missing_member_id": 30,
+    "nickname": 29,
+    "missing_phone": 24,
+    "swapped_names": 21,
+    "missing_address": 9,
+    "typo_last": 4,
+    "swapped_dob": 3,
+    "old_address": 2
+  },
+  "false_merge_examples": [],
+  "missed_link_examples": [
+    {
+      "record_1": "REC_0001067",
+      "record_2": "REC_0001068",
+      "sources": "claims_payer<->pharmacy_rx",
+      "noise_tags": [
+        "missing_member_id",
+        "nickname",
+        "swapped_names"
+      ]
+    },
+    {
+      "record_1": "REC_0006535",
+      "record_2": "REC_0006536",
+      "sources": "claims_payer<->pharmacy_rx",
+      "noise_tags": [
+        "nickname",
+        "partial_member_id",
+        "typo_first"
+      ]
+    },
+    {
+      "record_1": "REC_0006536",
+      "record_2": "REC_0006537",
+      "sources": "clinic_portal<->pharmacy_rx",
+      "noise_tags": [
+        "nickname",
+        "typo_first"
+      ]
+    },
+    {
+      "record_1": "REC_0007679",
+      "record_2": "REC_0007680",
+      "sources": "ehr_hospital<->pharmacy_rx",
+      "noise_tags": [
+        "nickname",
+        "partial_member_id"
+      ]
+    },
+    {
+      "record_1": "REC_0011749",
+      "record_2": "REC_0011750",
+      "sources": "pharmacy_rx<->pharmacy_rx",
+      "noise_tags": [
+        "partial_member_id",
+        "typo_first"
+      ]
+    },
+    {
+      "record_1": "REC_0011749",
+      "record_2": "REC_0011751",
+      "sources": "pharmacy_rx<->pharmacy_rx",
+      "noise_tags": [
+        "partial_member_id",
+        "typo_first"
+      ]
+    },
+    {
+      "record_1": "REC_0019253",
+      "record_2": "REC_0019254",
+      "sources": "claims_payer<->clinic_portal",
+      "noise_tags": [
+        "nickname",
+        "partial_member_id"
+      ]
+    },
+    {
+      "record_1": "REC_0019663",
+      "record_2": "REC_0019664",
+      "sources": "claims_payer<->clinic_portal",
+      "noise_tags": [
+        "missing_member_id",
+        "missing_phone",
+        "nickname",
+        "typo_first"
+      ]
+    },
+    {
+      "record_1": "REC_0019663",
+      "record_2": "REC_0019665",
+      "sources": "clinic_portal<->clinic_portal",
+      "noise_tags": [
+        "missing_member_id",
+        "typo_first"
+      ]
+    },
+    {
+      "record_1": "REC_0023185",
+      "record_2": "REC_0023186",
+      "sources": "clinic_portal<->pharmacy_rx",
+      "noise_tags": [
+        "missing_member_id",
+        "nickname"
+      ]
+    }
+  ]
+}
