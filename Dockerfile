@@ -15,6 +15,7 @@ COPY scripts/ ./scripts/
 COPY docs/ ./docs/
 
 RUN mkdir -p /app/data /app/artifacts /app/predictions
+RUN python -m scripts.run_pipeline --num-entities 5000 --skip-sealed
 
 EXPOSE 8000
 
