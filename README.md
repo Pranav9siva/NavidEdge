@@ -1,4 +1,4 @@
-# Track E — Patient Record Matching
+# MedResolve- A clinical matching focus
 
 End-to-end multi-source patient entity resolution system with deterministic normalization, indexed blocking, pairwise GBDT classification, conflict-aware clustering (preventing twin/family false merges), human review queue, incremental late-batch linking, and a Flask REST API.
 
