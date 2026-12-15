@@ -26,15 +26,15 @@ jobs:
           python -m unittest discover -s tests -v
       - name: Audit SQL for string-built queries
         run: |
-          python -c "
+          python - <<'PY'
           import pathlib, re, sys
           bad = []
           for p in pathlib.Path('src').rglob('*.py'):
               txt = p.read_text(encoding='utf-8')
-              if re.search(r'execute\s*\(\s*f[\"'\'']', txt):
+              if re.search(r"""execute\s*\(\s*f["']""", txt):
                   bad.append(str(p))
           if bad:
               print('Found f-string SQL:', bad)
               sys.exit(1)
           print('SQL parameterization audit passed.')
-          "
+          PY
